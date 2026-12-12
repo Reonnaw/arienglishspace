@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ari English Space
 
-## Getting Started
+A free English learning website: General English, TOEFL and IELTS lessons with instant-feedback quizzes, a placement test, live class schedules and progress-based missions.
 
-First, run the development server:
+Built with Next.js 16 (App Router), Tailwind CSS 4 and Supabase.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Getting started
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Install dependencies:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   pnpm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and publishable key (Supabase → Project Settings → API).
 
-## Learn More
+3. In the Supabase SQL Editor, run the migrations in order:
+   - `supabase/migrations/0001_init.sql`: lesson progress and live classes
+   - `supabase/migrations/0002_roles.sql`: user/admin roles
 
-To learn more about Next.js, take a look at the following resources:
+4. In Supabase → Authentication → URL Configuration, add `http://localhost:3000/auth/callback` (and your production URL) as a redirect URL.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Start the dev server and open [http://localhost:3000](http://localhost:3000):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   pnpm dev
+   ```
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Path | What lives there |
+| --- | --- |
+| `app/page.tsx` | Launchpad (entry screen) |
+| `app/(marketing)/` | Home, About and Missions pages |
+| `app/(app)/` | Modules, lessons, placement test, live classes and admin |
+| `app/auth/` | Login, register and the email confirmation callback |
+| `lib/content/` | All lesson content (edit these files to change lessons) |
+| `lib/supabase/` | Supabase server client and data helpers |
+| `supabase/migrations/` | Database schema and row-level security policies |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roles
+
+Every account is a `user`. Admins see an **Admin** link in the navbar and can schedule live classes. Roles can only be changed from the Supabase SQL Editor.

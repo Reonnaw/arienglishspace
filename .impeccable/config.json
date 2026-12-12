@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "instagram/do-vs-make/carousel.html"
+        ],
+        "createdAt": "2026-12-06T05:04:48.529Z",
+        "reason": "model decision: clock glow copies the site's own .digital-clock style in app/globals.css"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "instagram/do-vs-make/carousel.html"
+        ],
+        "createdAt": "2026-12-06T05:05:04.778Z",
+        "reason": "model decision: Geist is the site's own font in app/layout.tsx; carousel matches the site"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "instagram/do-vs-make/carousel.html"
+        ],
+        "createdAt": "2026-12-06T05:05:04.954Z",
+        "reason": "model decision: Geist Mono is the site's own font in app/layout.tsx; carousel matches the site"
+      }
+    ]
+  }
+}

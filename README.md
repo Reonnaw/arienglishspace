@@ -17,6 +17,7 @@ Built with Next.js 16 (App Router), Tailwind CSS 4 and Supabase.
 3. In the Supabase SQL Editor, run the migrations in order:
    - `supabase/migrations/0001_init.sql`: lesson progress and live classes
    - `supabase/migrations/0002_roles.sql`: user/admin roles
+   - `supabase/migrations/0003_api_grants.sql`: Data API access for the tables
 
 4. In Supabase → Authentication → URL Configuration, add `http://localhost:3000/auth/callback` (and your production URL) as a redirect URL.
 

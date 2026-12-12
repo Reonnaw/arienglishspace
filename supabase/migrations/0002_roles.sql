@@ -14,6 +14,8 @@ alter table public.profiles enable row level security;
 create policy "Read own profile" on public.profiles
   for select to authenticated using ((select auth.uid()) = id);
 
+grant select on public.profiles to authenticated;
+
 -- Every new sign-up gets a 'user' profile.
 create function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -35,6 +37,8 @@ create function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin');
 $$;
+
+grant execute on function public.is_admin() to authenticated;
 
 create policy "Admins add classes" on public.classes
   for insert to authenticated with check ((select public.is_admin()));

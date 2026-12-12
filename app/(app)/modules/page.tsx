@@ -64,7 +64,6 @@ export default async function ModulesPage({
                     : "border-primary/30 bg-white hover:border-primary hover:shadow-[4px_4px_0_0_rgba(207,0,94,0.45)]"
                 }`}
               >
-                <span className="text-2xl" aria-hidden="true">{t.icon}</span>
                 <span className="text-lg font-bold">{t.label}</span>
                 <span className={`text-sm ${on ? "text-white/85" : "text-text-dark/60"}`}>{t.who}</span>
               </Link>

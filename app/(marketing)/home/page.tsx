@@ -90,7 +90,6 @@ export default async function Home() {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {tracks.map((t) => (
             <Card key={t.id} texture className="flex flex-col gap-3">
-              <span className="text-3xl" aria-hidden="true">{t.icon}</span>
               <h3 className="text-xl font-bold text-text-dark">{t.label}</h3>
               <p className="text-sm font-semibold text-primary">&ldquo;{t.who}&rdquo;</p>
               <p className="flex-1 text-sm leading-relaxed text-text-dark/60">{t.blurb}</p>

@@ -58,7 +58,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         </p>
         {lesson.hint && (
           <p className="mt-4 rounded-2xl border-2 border-dashed border-accent-yellowgreen bg-accent-yellow/50 px-4 py-3 text-sm text-text-dark/80">
-            <strong>💡 Tips:</strong> {lesson.hint}
+            <strong>Tips:</strong> {lesson.hint}
           </p>
         )}
       </header>
@@ -88,7 +88,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
       <div className="flex flex-col gap-6">
         {lesson.listen && (
           <Card texture>
-            <h3 className="mb-1 text-xl font-bold text-text-dark">🎧 Listen: {lesson.listen.title}</h3>
+            <h3 className="mb-1 text-xl font-bold text-text-dark">Listen: {lesson.listen.title}</h3>
             <p className="mb-4 text-sm text-text-dark/55">
               Listen once for the general idea, then a second time for details. The quiz below asks about it.
             </p>
@@ -97,14 +97,14 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         )}
         {lesson.read && (
           <Card texture>
-            <h3 className="mb-3 text-xl font-bold text-text-dark">📖 Read: {lesson.read.title}</h3>
+            <h3 className="mb-3 text-xl font-bold text-text-dark">Read: {lesson.read.title}</h3>
             <div className="rounded-2xl bg-bg-offwhite p-5">{paragraphs(lesson.read.text)}</div>
           </Card>
         )}
         {lesson.task && (
           <Card texture>
             <h3 className="mb-3 text-xl font-bold text-text-dark">
-              {lesson.task.kind === "Speaking" ? "🎤 Speaking task" : "✍️ Writing task"}
+              {lesson.task.kind === "Speaking" ? "Speaking task" : "Writing task"}
             </h3>
             <p className="font-semibold leading-relaxed text-text-dark">{lesson.task.prompt}</p>
             <p className="mt-2 text-sm text-text-dark/55">

@@ -11,10 +11,10 @@ export const metadata = {
 const founder = { name: "Nailah Salsabila Ramadhani K.", role: "Mission Commander & Founder" };
 
 const audiences = [
-  { icon: "🌱", title: "Total beginners", body: "Start from greetings and numbers, with tips in Bahasa Indonesia." },
-  { icon: "🎓", title: "University students", body: "Prepare for TOEFL ITP for graduation, scholarships, or exchange programs." },
-  { icon: "✈️", title: "Future travellers & movers", body: "Get ready for IELTS or TOEFL iBT to study, work, or live abroad." },
-  { icon: "💬", title: "Anyone who wants confidence", body: "Practise real conversations in free live classes." },
+  { title: "Total beginners", body: "Start from greetings and numbers, with tips in Bahasa Indonesia." },
+  { title: "University students", body: "Prepare for TOEFL ITP for graduation, scholarships, or exchange programs." },
+  { title: "Future travellers & movers", body: "Get ready for IELTS or TOEFL iBT to study, work, or live abroad." },
+  { title: "Anyone who wants confidence", body: "Practise real conversations in free live classes." },
 ];
 
 const systems = [
@@ -46,8 +46,7 @@ export default async function AboutPage() {
         <h2 className="text-groovy mb-4 text-3xl">Who is it for?</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {audiences.map((a) => (
-            <Card key={a.title} texture className="flex gap-4">
-              <span className="text-3xl" aria-hidden="true">{a.icon}</span>
+            <Card key={a.title} texture>
               <div>
                 <h3 className="font-bold text-text-dark">{a.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-text-dark/60">{a.body}</p>

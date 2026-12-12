@@ -24,10 +24,10 @@ export const getModules = cache(async (): Promise<Module[]> => {
   return [...builtInModules, ...custom];
 });
 
-export const tracks: { id: Track; label: string; short: string; blurb: string; who: string; icon: string }[] = [
-  { id: "general", label: "General English", short: "General", icon: "💬", who: "I'm new to English, or want to speak more confidently", blurb: "Everyday English from your first hello to fluent discussions." },
-  { id: "toefl", label: "TOEFL Prep", short: "TOEFL", icon: "🎓", who: "I need a TOEFL score for campus, scholarship, or study abroad", blurb: "For TOEFL iBT (2026 format) and TOEFL ITP, the test many Indonesian campuses use." },
-  { id: "ielts", label: "IELTS Prep", short: "IELTS", icon: "✈️", who: "I'm preparing for IELTS to study, work, or live abroad", blurb: "For IELTS Academic and General Training: study abroad, work, and migration." },
+export const tracks: { id: Track; label: string; short: string; blurb: string; who: string }[] = [
+  { id: "general", label: "General English", short: "General", who: "I'm new to English, or want to speak more confidently", blurb: "Everyday English from your first hello to fluent discussions." },
+  { id: "toefl", label: "TOEFL Prep", short: "TOEFL", who: "I need a TOEFL score for campus, scholarship, or study abroad", blurb: "For TOEFL iBT (2026 format) and TOEFL ITP, the test many Indonesian campuses use." },
+  { id: "ielts", label: "IELTS Prep", short: "IELTS", who: "I'm preparing for IELTS to study, work, or live abroad", blurb: "For IELTS Academic and General Training: study abroad, work, and migration." },
 ];
 
 export const getModule = async (id: string) => (await getModules()).find((m) => m.id === id);

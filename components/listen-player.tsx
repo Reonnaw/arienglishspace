@@ -80,7 +80,7 @@ export default function ListenPlayer({ script, transcript = true }: { script: st
             ▶ Play
           </button>
           <button onClick={() => play(0.7)} className={`${btn} bg-accent-yellow text-text-dark`}>
-            🐢 Play slowly
+            Play slowly
           </button>
           {speaking && (
             <button onClick={stop} className={`${btn} bg-white text-primary`}>

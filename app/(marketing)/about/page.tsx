@@ -17,12 +17,6 @@ const audiences = [
   { title: "Anyone who wants confidence", body: "Practise real conversations in free live classes." },
 ];
 
-const systems = [
-  { label: "Basic", cx: 70, r: 22, color: "#f8fcab" },
-  { label: "Intermediate", cx: 200, r: 28, color: "#cfd72a" },
-  { label: "Upper-Intermediate", cx: 340, r: 34, color: "#cf005e" },
-];
-
 export default async function AboutPage() {
   const modules = await getModules();
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
@@ -100,28 +94,6 @@ export default async function AboutPage() {
           <p className="mt-4 max-w-2xl leading-relaxed text-text-dark/65">
             Nailah started Ari English Space to make learning English free, friendly, and fun,
             especially for learners who feel nervous about starting.
-          </p>
-        </Card>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-groovy mb-4 text-3xl">The Star Map of Levels</h2>
-        <Card texture className="overflow-x-auto">
-          <svg viewBox="0 0 400 140" className="w-full min-w-[400px]" aria-label="Star map of learning levels">
-            <line x1="70" y1="70" x2="340" y2="70" stroke="#cf005e" strokeWidth="2" strokeDasharray="6 6" opacity="0.4" />
-            {systems.map((s) => (
-              <g key={s.label}>
-                <circle cx={s.cx} cy="70" r={s.r + 12} fill="none" stroke="#cf005e" strokeWidth="1" opacity="0.25" />
-                <circle cx={s.cx} cy="70" r={s.r} fill={s.color} stroke="#cf005e" strokeWidth="2" />
-                <text x={s.cx} y="118" textAnchor="middle" fontSize="11" fontWeight="700" fill="#cf005e">
-                  {s.label}
-                </text>
-              </g>
-            ))}
-          </svg>
-          <p className="mt-2 text-center text-xs text-text-dark/40">
-            Every module is a star system. Travel from Basic to Upper-Intermediate, then on to TOEFL or
-            IELTS, at your own pace.
           </p>
         </Card>
       </section>

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { modules, tracks } from "@/lib/content";
+import { getModules, tracks, type Module } from "@/lib/content";
 import Card from "@/components/card";
 import Button from "@/components/button";
 import Spark from "@/components/spark";
 
-const lessonCount = (track?: string) =>
+const lessonCount = (modules: Module[], track?: string) =>
   modules.filter((m) => !track || m.track === track).reduce((n, m) => n + m.lessons.length, 0);
 
 const steps = [
@@ -49,7 +49,8 @@ export const metadata = {
   description: "Free English lessons from beginner to TOEFL and IELTS, with quizzes and live classes.",
 };
 
-export default function Home() {
+export default async function Home() {
+  const modules = await getModules();
   return (
     <div>
       <section className="mx-auto max-w-6xl px-4">
@@ -93,7 +94,7 @@ export default function Home() {
               <h3 className="text-xl font-bold text-text-dark">{t.label}</h3>
               <p className="text-sm font-semibold text-primary">&ldquo;{t.who}&rdquo;</p>
               <p className="flex-1 text-sm leading-relaxed text-text-dark/60">{t.blurb}</p>
-              <p className="text-xs font-bold text-text-dark/45">{lessonCount(t.id)} lessons</p>
+              <p className="text-xs font-bold text-text-dark/45">{lessonCount(modules, t.id)} lessons</p>
               <Link href={`/modules?track=${t.id}`} className="text-sm font-bold text-primary hover:underline">
                 Explore {t.short} →
               </Link>
@@ -104,7 +105,7 @@ export default function Home() {
         <dl className="reveal pebble mt-10 grid grid-cols-3 border-2 border-primary bg-white py-5 text-center shadow-[6px_6px_0_0_rgba(207,0,94,0.45)]">
           {[
             [String(modules.length), "modules"],
-            [String(lessonCount()), "short lessons"],
+            [String(lessonCount(modules)), "short lessons"],
             ["Rp0", "forever"],
           ].map(([n, label]) => (
             <div key={label} className="flex flex-col-reverse">

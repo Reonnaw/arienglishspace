@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { modules, PLACEMENT_ID } from "@/lib/content";
+import { getModules, PLACEMENT_ID } from "@/lib/content";
 import { getProgress } from "@/lib/supabase/server";
 import MissionCard, { type Mission } from "@/components/mission-card";
 import Card from "@/components/card";
@@ -9,7 +9,7 @@ import ProgressBar from "@/components/progress-bar";
 const pct = (n: number, of: number) => (Math.min(n, of) / of) * 100;
 
 export default async function MissionsPage() {
-  const { user, progress } = await getProgress();
+  const [{ user, progress }, modules] = await Promise.all([getProgress(), getModules()]);
   const lessons = modules.flatMap((m) => m.lessons.map((l) => ({ ...l, track: m.track })));
   const done = lessons.filter((l) => progress.has(l.id));
   const fullModules = modules.filter((m) => m.lessons.every((l) => progress.has(l.id))).length;

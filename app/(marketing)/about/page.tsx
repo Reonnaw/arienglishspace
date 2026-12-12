@@ -4,7 +4,7 @@ import Image from "next/image";
 import Card from "@/components/card";
 import Spark from "@/components/spark";
 import Button from "@/components/button";
-import { modules } from "@/lib/content";
+import { getModules } from "@/lib/content";
 
 export const metadata = {
   title: "About - Ari ENGLISH SPACE",
@@ -26,7 +26,8 @@ const systems = [
   { label: "Upper-Intermediate", cx: 340, r: 34, color: "#cf005e" },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const modules = await getModules();
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
   // Drop a square photo at public/founder.jpg and it replaces the illustration automatically.
   const hasPhoto = existsSync(path.join(process.cwd(), "public", "founder.jpg"));

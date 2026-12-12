@@ -28,7 +28,7 @@ const paragraphs = (text: string) =>
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string; lesson: string }> }) {
   const { id, lesson: lessonId } = await params;
-  const found = findLesson(lessonId);
+  const found = await findLesson(lessonId);
   if (!found || found.module.id !== id) notFound();
   const { module: mod, lesson, next } = found;
   const { user } = await getUser();

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { modules, tracks, PLACEMENT_ID } from "@/lib/content";
+import { getModules, tracks, PLACEMENT_ID } from "@/lib/content";
 import { getProgress } from "@/lib/supabase/server";
 import ModuleCard from "@/components/module-card";
 import Card from "@/components/card";
@@ -22,7 +22,7 @@ export default async function ModulesPage({
   const active = tracks.find((t) => t.id === param) ?? tracks[0];
   const { user, progress } = await getProgress();
   const name = (user?.user_metadata?.name as string | undefined)?.split(" ")[0] ?? "Astro";
-  const inTrack = modules.filter((m) => m.track === active.id);
+  const inTrack = (await getModules()).filter((m) => m.track === active.id);
   const tookPlacement = progress.has(PLACEMENT_ID);
 
   return (

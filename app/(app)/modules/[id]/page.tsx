@@ -9,7 +9,7 @@ import ProgressBar from "@/components/progress-bar";
 
 export default async function ModuleDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const mod = getModule(id);
+  const mod = await getModule(id);
   if (!mod) notFound();
 
   const { user, progress } = await getProgress();

@@ -6,7 +6,7 @@ import { getUser } from "@/lib/supabase/server";
 
 // Saves a quiz result, keeping the learner's best score.
 export async function saveProgress(lessonId: string, score: number) {
-  const total = lessonId === PLACEMENT_ID ? placementQuiz.length : findLesson(lessonId)?.lesson.quiz.length;
+  const total = lessonId === PLACEMENT_ID ? placementQuiz.length : (await findLesson(lessonId))?.lesson.quiz.length;
   if (!total || !Number.isInteger(score) || score < 0 || score > total) return { saved: false };
 
   const { supabase, user } = await getUser();

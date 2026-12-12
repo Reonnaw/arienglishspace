@@ -18,6 +18,7 @@ Built with Next.js 16 (App Router), Tailwind CSS 4 and Supabase.
    - `supabase/migrations/0001_init.sql`: lesson progress and live classes
    - `supabase/migrations/0002_roles.sql`: user/admin roles
    - `supabase/migrations/0003_api_grants.sql`: Data API access for the tables
+   - `supabase/migrations/0004_custom_modules.sql`: modules created from the Admin page
 
 4. In Supabase → Authentication → URL Configuration, add `http://localhost:3000/auth/callback` (and your production URL) as a redirect URL.
 
@@ -41,4 +42,4 @@ Built with Next.js 16 (App Router), Tailwind CSS 4 and Supabase.
 
 ## Roles
 
-Every account is a `user`. Admins see an **Admin** link in the navbar and can schedule live classes. Roles can only be changed from the Supabase SQL Editor.
+Every account is a `user`. Admins see an **Admin** link in the navbar where they can create, edit and delete modules and schedule live classes. Roles can only be changed from the Supabase SQL Editor.

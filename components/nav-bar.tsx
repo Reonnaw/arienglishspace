@@ -29,7 +29,7 @@ export default function NavBar({ userName, isAdmin }: { userName: string | null;
   return (
     <nav className="fixed top-3 left-0 right-0 z-50 px-3">
       <div className="pebble mx-auto flex max-w-6xl items-center justify-between border-2 border-primary bg-white/95 px-5 py-2.5 shadow-[6px_6px_0_0_rgba(207,0,94,0.45)] backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-1.5">
+        <Link href="/home" className="flex items-center gap-1.5">
           <Spark size={22} className="animate-spark-pulse" />
           <span className="text-groovy text-2xl leading-none">Ari</span>
           <span className="hidden text-xs font-bold tracking-wide text-primary/80 sm:inline">

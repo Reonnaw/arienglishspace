@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Refreshes the Supabase auth session cookie on every page request.
 export async function proxy(request: NextRequest) {
+  // The launch screen is a one-time intro: once Launch was pressed (cookie set in app/page.tsx), skip to /home.
+  if (request.nextUrl.pathname === "/" && request.cookies.has("seen_launch")) {
+    return NextResponse.redirect(new URL("/home", request.url));
+  }
+
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

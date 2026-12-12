@@ -68,6 +68,8 @@ export default function Launchpad() {
   function goTo(href: string) {
     if (transitioning) return;
     setTransitioning(true);
+    // proxy.ts sends visitors with this cookie from / straight to /home.
+    document.cookie = `seen_launch=1; max-age=${60 * 60 * 24 * 365}; path=/`;
     setTimeout(() => router.push(href), 550);
   }
 

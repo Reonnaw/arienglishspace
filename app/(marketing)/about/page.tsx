@@ -1,6 +1,3 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
-import Image from "next/image";
 import Card from "@/components/card";
 import Spark from "@/components/spark";
 import Button from "@/components/button";
@@ -29,8 +26,6 @@ const systems = [
 export default async function AboutPage() {
   const modules = await getModules();
   const lessons = modules.reduce((n, m) => n + m.lessons.length, 0);
-  // Drop a square photo at public/founder.jpg and it replaces the illustration automatically.
-  const hasPhoto = existsSync(path.join(process.cwd(), "public", "founder.jpg"));
 
   return (
     <div className="mx-auto max-w-4xl px-4">
@@ -99,22 +94,14 @@ export default async function AboutPage() {
 
       <section className="mb-12">
         <h2 className="text-groovy mb-4 text-3xl">Meet the Founder</h2>
-        <Card texture className="flex flex-col items-center gap-6 text-center sm:flex-row sm:text-left">
-          <div className="relative h-36 w-36 shrink-0 overflow-hidden rounded-full border-2 border-primary bg-[radial-gradient(circle_at_30%_30%,#ffe6e8,#cf005e)] shadow-[4px_4px_0_0_#cfd72a]">
-            {hasPhoto ? (
-              <Image src="/founder.jpg" alt={`Photo of ${founder.name}`} fill sizes="144px" className="object-cover" />
-            ) : (
-              <Image src="/founder.svg" alt="" width={56} height={56} className="absolute inset-0 m-auto h-14 w-14 object-contain" />
-            )}
-          </div>
-          <div>
-            <p className="text-lg font-bold text-text-dark">{founder.name}</p>
-            <p className="text-xs font-bold uppercase tracking-widest text-primary">{founder.role}</p>
-            <p className="mt-3 text-sm leading-relaxed text-text-dark/65">
-              Nailah started Ari English Space to make learning English free, friendly, and fun,
-              especially for learners who feel nervous about starting.
-            </p>
-          </div>
+        <Card texture className="relative overflow-hidden">
+          <Spark size={28} className="absolute right-6 top-6 animate-spark-pulse" />
+          <p className="text-lg font-bold text-text-dark">{founder.name}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">{founder.role}</p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-text-dark/65">
+            Nailah started Ari English Space to make learning English free, friendly, and fun,
+            especially for learners who feel nervous about starting.
+          </p>
         </Card>
       </section>
 

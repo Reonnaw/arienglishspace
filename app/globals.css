@@ -228,3 +228,18 @@ body {
   background: var(--color-spark);
   color: var(--color-text-dark);
 }
+
+/* Scroll reveal: components/scroll-reveal.tsx adds .reveal-pending to .reveal elements below the fold,
+   then removes it when they scroll into view. Without JS, or with reduced motion, content just shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease;
+  }
+  .reveal.reveal-pending {
+    opacity: 0;
+    transform: translateY(36px) scale(0.97);
+  }
+}

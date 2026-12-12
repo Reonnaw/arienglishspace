@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   if (tokenHash && type && TYPES.includes(type)) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
-    if (!error) return NextResponse.redirect(new URL("/modules", request.url));
+    if (!error) return NextResponse.redirect(new URL("/home", request.url));
   }
   return NextResponse.redirect(new URL("/auth/login?error=link", request.url));
 }

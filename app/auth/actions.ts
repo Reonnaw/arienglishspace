@@ -34,7 +34,7 @@ export async function register(_: AuthState, form: FormData): Promise<AuthState>
     options: { data: { name }, emailRedirectTo: `${origin}/auth/callback` },
   });
   if (error) return { error: error.message };
-  if (data.session) redirect("/modules");
+  if (data.session) redirect("/home");
   return { message: "Almost there! Check your email and click the link to activate your account." };
 }
 

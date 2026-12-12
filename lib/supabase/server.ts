@@ -27,6 +27,13 @@ export async function getUser() {
   return { supabase, user: data.user };
 }
 
+export async function getAdmin() {
+  const { supabase, user } = await getUser();
+  if (!user) return { supabase, user, isAdmin: false };
+  const { data } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  return { supabase, user, isAdmin: data?.role === "admin" };
+}
+
 // Best score per lesson for the signed-in user, keyed by lesson_id.
 export async function getProgress() {
   const { supabase, user } = await getUser();

@@ -29,6 +29,51 @@
         ],
         "createdAt": "2026-12-06T05:05:04.954Z",
         "reason": "model decision: Geist Mono is the site's own font in app/layout.tsx; carousel matches the site"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "instagram/launch-stories/stories.html"
+        ],
+        "createdAt": "2026-12-12T02:23:36.290Z",
+        "reason": "model decision: clock glow copies .digital-clock and the 3D headline shadows copy .text-groovy from app/globals.css; stories match the site"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "instagram/launch-stories/stories.html"
+        ],
+        "createdAt": "2026-12-12T02:23:36.542Z",
+        "reason": "model decision: white-fill groovy headline on #ffe6e8 is the site's .text-groovy recipe; legibility comes from the 5px pink stroke and 3D shadow, which the fill-only contrast check cannot see"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "instagram/launch-stories/stories.html"
+        ],
+        "createdAt": "2026-12-12T02:23:36.805Z",
+        "reason": "model decision: Geist is the site's own font in app/layout.tsx; stories match the site"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "files": [
+          "instagram/launch-stories/stories.html"
+        ],
+        "createdAt": "2026-12-12T02:23:37.049Z",
+        "reason": "model decision: Geist Mono is the site's own font in app/layout.tsx; stories match the site"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "supabase/templates/confirm-signup.html"
+        ],
+        "createdAt": "2026-12-12T02:36:29.515Z",
+        "reason": "model decision: Arial is the email-safe fallback; Gmail and Outlook ignore web fonts, Fredoka is used where supported"
       }
     ]
   }
